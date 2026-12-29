@@ -3,7 +3,8 @@ import type { FlipbookTextPage } from '../model/text-layer';
  * @license FlipbookEngine
  * Copyright (c) 2026 Murat Dogan
  *
- * This source code is dual-licensed under the AGPLv3 and a Commercial License.
+ * AGPL-3.0-or-later with the attribution exception (LICENSE-EXCEPTION.md),
+ * or a Commercial License (COMMERCIAL_LICENSE.md).
  */
 import { signal, computed, type Signal, type ReadonlySignal } from '@preact/signals-core';
 import type { FlipbookThemeMode } from '../theme/theme';

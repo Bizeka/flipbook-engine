@@ -6,12 +6,12 @@ This document describes the commercial licensing model for FlipbookEngine.
 
 ## When a Commercial License Is Required
 
-A commercial license is required if you use FlipbookEngine in any of the following:
+Using FlipbookEngine in your own website or application, including closed source and SaaS ones, is free under the [attribution exception](LICENSE-EXCEPTION.md). A commercial license is required if you do not meet the AGPL in full and:
 
-- closed-source or proprietary applications
-- SaaS, hosted, or managed platforms
-- client or agency delivery work
-- paid products or internal commercial systems where AGPL obligations are not acceptable
+- hide the "Powered by FlipbookEngine" notice
+- sell or operate a service whose main value is creating, hosting or publishing flipbooks or digital catalogs
+- ship FlipbookEngine, or a work based on it, as a library, SDK, plugin or template
+- modify the library without publishing your changes
 
 ## Commercial License Scope
 

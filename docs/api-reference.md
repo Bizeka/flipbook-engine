@@ -24,7 +24,7 @@ When instantiating `new FlipbookEngine(selector, options)`, you can configure th
 | `maxShadowOpacity` | `number` | `0.5` | Maximum opacity of the shadow during page turn (0 to 1). |
 | `messages` | `Record<string, PartialFlipbookMessages>` | `null` | Custom localization overrides. |
 | `cssVariables` | `Record<string, string>` | `null` | Per-instance custom CSS property overrides. |
-| `whiteLabel` | `boolean` | `false` | If true, hides the "Powered by FlipbookEngine" watermark. |
+| `whiteLabel` | `boolean` | `false` | Hides the "Powered by FlipbookEngine" notice. `true` needs a commercial license, unless you meet the AGPL in full. |
 | `watermarkUrl` | `string` | `null` | Custom image logo URL for watermark attribution. |
 | `pdfRenderConcurrency` | `number` | `3` | Maximum number of PDF pages rendered concurrently when on-demand pages are requested. |
 | `pdfRenderCacheSize` | `number` | `32` | Maximum number of rendered PDF page images retained per engine instance (LRU); `0` disables caching. |
