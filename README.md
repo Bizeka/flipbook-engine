@@ -310,8 +310,6 @@ FlipbookEngine features fully custom-property-based styling compatible with mode
 
 ## Performance & Bundle Metrics
 
-FlipbookEngine is designed for responsive rendering with hardware-accelerated CSS 3D transforms and a lightweight DOM update path.
-
 ### Package Size and PDF.js
 
 FlipbookEngine does not bundle PDF.js or its worker. `pdfjs-dist` remains a normal npm dependency, while the host application supplies `pdfWorkerSrc`. This keeps the FlipbookEngine package smaller and lets the application control PDF.js versioning, caching, CSP, and worker hosting.
@@ -321,7 +319,6 @@ FlipbookEngine does not bundle PDF.js or its worker. `pdfjs-dist` remains a norm
 *   **PDF rendering:** enabled by configuring `pdfWorkerSrc` as shown above.
 
 ### Performance Highlights
-*   **Hardware Accelerated:** Uses CSS-based 3D transformations (`transform: rotateY`, `translateZ`) without a WebGL runtime.
 *   **Progressive Image Quality:** Loads low-quality page assets first and upgrades visible pages to their normal-quality source through `IntersectionObserver`.
 *   **On-demand PDF Rendering:** Large PDFs create lightweight placeholders first; the current page and next page render before or during navigation.
 *   **Cancellable rendering:** PDF page rendering is cancelled when an initialization is superseded or destroyed.
