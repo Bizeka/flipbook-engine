@@ -1,34 +1,55 @@
 # FlipbookEngine
 
-> **Current release:** `flipbookengine@1.2.7` (1.2.0 plus host fixes and options: `showShare`, `pointToPage`, hotspot classes, data and events, and `setHotspots`) adds YouTube/Vimeo hotspot embeds, reading-position resume, leaf edges, search highlight styles and named note colours, and fixes single/double switching and fullscreen page loss.
-> **1.0.0 scope:** Version 1.0.0 added the plugin contract, independent feature entrypoints, TOC runtime/embed APIs, and the complete open-source reader surface.
+FlipbookEngine is an open source JavaScript library that shows a PDF or a set of page images as a book with turning pages, inside your own web page.
+
+![Pages of a sample booklet turning in FlipbookEngine](docs/screenshots/page-turn.gif)
 
 [![NPM Version](https://img.shields.io/npm/v/flipbookengine?style=flat-square&color=blue)](https://www.npmjs.com/package/flipbookengine)
 [![License](https://img.shields.io/npm/l/flipbookengine?style=flat-square)](https://github.com/Bizeka/flipbook-engine/blob/main/LICENSE)
-[![NPM Unpacked Size](https://img.shields.io/npm/unpacked-size/flipbookengine?style=flat-square)](https://www.npmjs.com/package/flipbookengine)
-[![NPM Downloads](https://img.shields.io/npm/dt/flipbookengine?style=flat-square)](https://www.npmjs.com/package/flipbookengine)
+[![NPM Downloads](https://img.shields.io/npm/dm/flipbookengine?style=flat-square)](https://www.npmjs.com/package/flipbookengine)
 
-**[Live Demo & Playground ↗](https://flipbookengine.com)**
+**[Live demo](https://flipbookengine.com)**
 
-FlipbookEngine is a modern, lightweight, and embeddable HTML flipbook viewer for PDF-backed catalogs, brochures, and digital publications. Written in TypeScript, it features single-page and spread modes, a thumbnail rail, smooth zoom/pan, full internationalization (i18n), and robust theme customization.
+## Try it
 
-## Highlights
+Save this as `index.html`, serve the folder with any static server (for example `npx serve`) and open it. No build step is needed.
 
-- **Dual-Mode Layout**: Seamlessly switches between single-page (mobile-optimized) and spread (book/catalog layout) modes.
-- **Rich Interaction**: Built-in thumbnail navigation rail, smooth zoom & pan, and HTML5 fullscreen support.
-- **Media & Autoplay**: Configurable page-flip sound effects and automated slideshow presentation with `Autoplay`.
-- **Theme Engine**: Styled with compiled CSS and CSS Custom Properties, featuring full support for light/dark modes (auto-responsive to Bootstrap 5 or tailorable per instance).
-- **Multi-Language (i18n)**: Out-of-the-box support for English (`en`) and Turkish (`tr`) with customizable overrides.
-- **Framework Wrappers**: Direct React and Vue wrapper exports for seamless modern integration.
-- **Progressive PDF Rendering**: PDF pages render on demand with bounded concurrency and an instance-local LRU cache, keeping large documents responsive.
-- **Localized Sharing**: The toolbar includes a Share control that opens the native share sheet or copies the current page URL; enable `deepLink: true` for shareable page navigation.
-- **Host-Managed Bookmarks**: The toolbar can toggle the current page bookmark; hosts can initialize and persist zero-based bookmark indexes through the public API and `bookmarkChange` event.
-- **Host-Managed Notes**: The localized notes toolbar opens an inline editor; hosts can initialize, update, and persist page notes through the public API and `noteChange` event without coupling the viewer to a storage backend.
-- **Client-Side PDF Search**: Extracts and searches PDF text on demand with localized snippets and normalized text-rectangle highlighting.
-- **Interactive Hotspots**: Adds normalized page overlays with accessible plain-text popups and optional links.
-- **Reading Position**: Reopens a document at the last page read on the device, or at a page the host saved; the double-page layout shows the spread that contains it.
-- **Book Depth**: Leaf edges beside the open spread follow the page count and the reading position, and scale with resizing and zoom.
-- **Note Colours**: A colour palette for coordinate notes is on by default; hosts can name each colour, and the name shows on hover.
+```html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/flipbookengine@1.2.7/dist/flipbook-engine.css">
+<div id="viewer" style="height: 90vh"></div>
+<script type="importmap">
+  { "imports": { "pdfjs-dist": "https://unpkg.com/pdfjs-dist@5.4.530/build/pdf.min.mjs" } }
+</script>
+<script type="module">
+  import { FlipbookEngine } from 'https://unpkg.com/flipbookengine@1.2.7/dist/flipbook-engine.js';
+
+  const book = new FlipbookEngine('#viewer', {
+    pdfWorkerSrc: 'https://unpkg.com/pdfjs-dist@5.4.530/build/pdf.worker.min.mjs'
+  });
+  await book.init('https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf');
+</script>
+```
+
+With a bundler, start from `npm install flipbookengine`; see [Quick Start](#quick-start). To show your own PDF from another origin, that server must allow cross-origin requests.
+
+## Features
+
+- **Page turn** with mouse, touch and keyboard, in single-page or two-page layout, built on [StPageFlip](https://github.com/Nodlik/StPageFlip).
+- **PDF or images.** PDF pages are rendered with PDF.js only when they are needed, with a bounded cache.
+- **Reading tools:** thumbnails, table of contents, zoom and pinch, fullscreen, autoplay, page-turn sound.
+- **Search** in PDF text with highlighted matches.
+- **Notes, bookmarks and annotations**, stored by your application.
+- **Hotspots** on a page: links, pop-ups, images, audio, video, YouTube and Vimeo.
+- **Deep links, sharing and reading position.**
+- **React and Vue 3 wrappers**, an iframe bridge and optional plugins.
+- **Themes:** light and dark, CSS custom properties. English and Turkish texts included.
+- **Strict CSP:** works with a nonce-only `style-src`.
+
+Version 1.2.7 adds about 62 KB of gzipped JavaScript and 8 KB of gzipped CSS, plus PDF.js, which is installed separately. Release notes are in the [changelog](CHANGELOG.md). The library is licensed under AGPL-3.0-or-later, with a [commercial license](COMMERCIAL_LICENSE.md) as an alternative.
 
 ## Backend text layers for image books
 
