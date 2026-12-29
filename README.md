@@ -49,7 +49,7 @@ With a bundler, start from `npm install flipbookengine`; see [Quick Start](#quic
 - **Themes:** light and dark, CSS custom properties. English and Turkish texts included.
 - **Strict CSP:** works with a nonce-only `style-src`.
 
-Version 1.2.7 adds about 62 KB of gzipped JavaScript and 8 KB of gzipped CSS, plus PDF.js, which is installed separately. Release notes are in the [changelog](CHANGELOG.md). The library is licensed under AGPL-3.0-or-later, with a [commercial license](COMMERCIAL_LICENSE.md) as an alternative.
+Version 1.2.7 adds about 62 KB of gzipped JavaScript and 8 KB of gzipped CSS, plus PDF.js, which is installed separately. Release notes are in the [changelog](CHANGELOG.md). The library is licensed under AGPL-3.0-or-later with an [attribution exception](LICENSE-EXCEPTION.md): you can use it in your own site or app for free while the "Powered by FlipbookEngine" link stays visible.
 
 ## Backend text layers for image books
 
@@ -267,7 +267,7 @@ Supported events: `init`, `progress`, `pageChange`, `zoomChange`, `singlePageMod
 | `autoPlayInterval`| `number` | `3000` | Autoplay page duration in milliseconds. |
 | `flippingTime` | `number` | `1000` | Duration of the page turn animation in milliseconds; automatically disabled when reduced motion is preferred. |
 | `maxShadowOpacity` | `number` | `0.5` | Maximum opacity of the shadow during page turn (0 to 1). |
-| `whiteLabel` | `boolean` | `false` | Hides the "Powered by FlipbookEngine" watermark. |
+| `whiteLabel` | `boolean` | `false` | Hides the "Powered by FlipbookEngine" notice. Setting `true` needs a [commercial license](COMMERCIAL_LICENSE.md), unless you meet the AGPL in full. |
 | `pdfWorkerSrc` | `string` | - | URL of the PDF.js worker emitted or hosted by the consuming application. |
 | `pdfRenderConcurrency` | `number` | `3` | Number of parallel workers when the PDF renderer renders all pages; the on-demand viewer does not use it. |
 | `pdfRenderCacheSize` | `number` | `32` | Size of the PDF renderer's LRU cache; `0` disables it. Pages already shown also stay in memory until the viewer is destroyed. |
@@ -411,10 +411,11 @@ These backend renderer and enterprise features will not be included in the publi
 
 ## Licensing
 
-FlipbookEngine is distributed under a dual-license model:
+FlipbookEngine is distributed under the AGPL with an attribution exception, or under a commercial license:
 
 - **Open Source**: GNU Affero General Public License v3.0 or later (see [LICENSE](./LICENSE)).
-- **Commercial**: For use in closed-source projects, proprietary SaaS platforms, or agency client deliveries (see [COMMERCIAL_LICENSE.md](./COMMERCIAL_LICENSE.md)).
+- **Attribution exception**: Free use in your own website or application, closed source and SaaS included, while the "Powered by FlipbookEngine" link stays visible (see [LICENSE-EXCEPTION.md](./LICENSE-EXCEPTION.md)).
+- **Commercial**: To remove that link, to sell a flipbook or digital catalog service, or to ship the library as your own product (see [COMMERCIAL_LICENSE.md](./COMMERCIAL_LICENSE.md)).
 
 For commercial licenses and inquiries, contact: **murat.dogan@hotmail.com.tr**
 
