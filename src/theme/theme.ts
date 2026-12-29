@@ -45,7 +45,7 @@ function toCssImage(image?: string): string | undefined {
 
 export function applyThemeConfiguration(container: HTMLElement, config: ThemeConfiguration) {
   container.classList.add('bk-container');
-  container.classList.remove('bk-theme-light', 'bk-theme-dark');
+  container.classList.remove('bk-theme-light', 'bk-theme-dark', 'bk-theme-auto');
   container.classList.add('bk-theme-' + (config.theme ?? 'auto'));
 
   if (config.primaryColor) {
