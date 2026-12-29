@@ -39,7 +39,7 @@ With a bundler, start from `npm install flipbookengine`; see [Quick Start](#quic
 ## Features
 
 - **Page turn** with mouse, touch and keyboard, in single-page or two-page layout, built on [StPageFlip](https://github.com/Nodlik/StPageFlip).
-- **PDF or images.** PDF pages are rendered with PDF.js only when they are needed, with a bounded cache.
+- **PDF or images.** PDF pages are rendered with PDF.js only when they are needed.
 - **Reading tools:** thumbnails, table of contents, zoom and pinch, fullscreen, autoplay, page-turn sound.
 - **Search** in PDF text with highlighted matches.
 - **Notes, bookmarks and annotations**, stored by your application.
@@ -98,7 +98,7 @@ await engine.init('/files/catalog.pdf');
 
 Passing `pages` remains optional. When omitted, FlipbookEngine creates the page structure from `pdfUrl`, renders the first page before `init` resolves, and prefetches the next page. Additional pages render as they become visible or are selected. In `pdfPageMode: 'auto'` (the default), ISO A3 landscape pages are normalized into two logical pages; use `'single'` to keep every PDF page intact or `'split'` to split every landscape PDF page.
 
-`pdfRenderCacheSize` controls the per-instance LRU cache (default `32`, set to `0` to disable it).
+`pdfRenderCacheSize` sets the size of the PDF renderer's LRU cache (default `32`, `0` disables it). Pages already shown also stay in memory until the viewer is destroyed.
 
 ### Browser CDN
 
@@ -269,8 +269,8 @@ Supported events: `init`, `progress`, `pageChange`, `zoomChange`, `singlePageMod
 | `maxShadowOpacity` | `number` | `0.5` | Maximum opacity of the shadow during page turn (0 to 1). |
 | `whiteLabel` | `boolean` | `false` | Hides the "Powered by FlipbookEngine" watermark. |
 | `pdfWorkerSrc` | `string` | - | URL of the PDF.js worker emitted or hosted by the consuming application. |
-| `pdfRenderConcurrency` | `number` | `3` | Maximum number of PDF pages rendered concurrently when on-demand pages are requested. |
-| `pdfRenderCacheSize` | `number` | `32` | Maximum number of rendered PDF page images retained per engine instance (LRU); `0` disables caching. |
+| `pdfRenderConcurrency` | `number` | `3` | Number of parallel workers when the PDF renderer renders all pages; the on-demand viewer does not use it. |
+| `pdfRenderCacheSize` | `number` | `32` | Size of the PDF renderer's LRU cache; `0` disables it. Pages already shown also stay in memory until the viewer is destroyed. |
 | `pdfPageMode` | `'auto' \| 'single' \| 'split'` | `'auto'` | Controls PDF page splitting: A3 landscape pages are split automatically, all landscape pages can be split explicitly, or splitting can be disabled. |
 | `background` | `FlipbookBackgrounds \| null` | `null` | Optional light/dark viewer backgrounds with color, image, size, position, and repeat settings. `image` accepts a URL (PNG, JPG, SVG, data URL), a CSS gradient or inline `<svg>` markup. |
 | `startPage` | `number` | - | Zero-based page to open at, for example the last page the host saved from `pageChange`. Wins over `rememberPage`. |
@@ -324,8 +324,8 @@ FlipbookEngine does not bundle PDF.js or its worker. `pdfjs-dist` remains a norm
 *   **Hardware Accelerated:** Uses CSS-based 3D transformations (`transform: rotateY`, `translateZ`) without a WebGL runtime.
 *   **Progressive Image Quality:** Loads low-quality page assets first and upgrades visible pages to their normal-quality source through `IntersectionObserver`.
 *   **On-demand PDF Rendering:** Large PDFs create lightweight placeholders first; the current page and next page render before or during navigation.
-*   **Bounded PDF Rendering:** PDF pages are rendered with configurable concurrency (`pdfRenderConcurrency`, default `3`) and can be cancelled when an initialization is superseded or destroyed.
-*   **PDF Render Cache:** A bounded per-instance LRU cache (`pdfRenderCacheSize`, default `32`) avoids repeated canvas work while preventing unbounded memory growth.
+*   **Cancellable rendering:** PDF page rendering is cancelled when an initialization is superseded or destroyed.
+*   **PDF Render Cache:** A per-instance LRU cache (`pdfRenderCacheSize`, default `32`) sits in the PDF renderer. Pages already shown also stay in memory until the viewer is destroyed.
 
 ## FlipbookEngine vs. The Industry
 
