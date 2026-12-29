@@ -398,6 +398,8 @@ FlipbookEngine is distributed under a dual-license model:
 - **Open Source**: GNU Affero General Public License v3.0 or later (see [LICENSE](./LICENSE)).
 - **Commercial**: For use in closed-source projects, proprietary SaaS platforms, or agency client deliveries (see [COMMERCIAL_LICENSE.md](./COMMERCIAL_LICENSE.md)).
 
+The page-turn sound (`page-flip.mp3`) was made for this project and is covered by the same terms.
+
 For commercial licenses and inquiries, contact: **murat.dogan@hotmail.com.tr**
 
 

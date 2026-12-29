@@ -101,13 +101,15 @@ export class PageFlipAdapter {
     }
 
     private bindEvents() {
+        let soundStarted = false;
         // When the library flips a page, update our signal
         this.pageFlip.on('flip', (e: any) => {
             // Check if we are not just initializing
             if (this.store.currentPage.value !== e.data) {
                 this.isLibraryFlipping = true;
                 this.store.currentPage.value = e.data;
-                this.playSound();
+                // A dragged or jumped page never reports 'flipping', so it sounds when it lands.
+                if (!soundStarted) this.playSound();
                 this.isLibraryFlipping = false;
             }
         });
@@ -115,6 +117,9 @@ export class PageFlipAdapter {
         // When the library changes state, update our signal
         this.pageFlip.on('changeState', (e: any) => {
             this.store.flipState.value = e.data;
+            // Start the sound with the turn animation, not after it.
+            if (e.data === 'flipping') this.playSound();
+            soundStarted = e.data === 'flipping';
         });
 
         // When the library changes orientation, update our signal
